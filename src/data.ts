@@ -1,0 +1,88 @@
+// @ts-nocheck
+export const L={s:'Squat',b:'Bench press',d:'Deadlift'};
+/* code: label, category, observe, assess, cue, muscles, mistake */
+export const C0={Q:['Quadriceps force production','Muscular','Hips shoot back to avoid knee extension','Front squat or leg press at RPE 7','Push the floor away','Quadriceps','Cutting range short'],
+P:['Posterior-chain strength','Muscular','Bar slows as hips extend','RDL at RPE 7','Drive hips through','Hamstrings, glutes, erectors','Rounding the back'],
+G:['Hip and glute control','Stability','Knees cave or hips shift','Split squat, both sides','Spread the floor','Glutes, adductors','Knees collapsing'],
+T:['Abdominal bracing and trunk strength','Stability','Rib flare or spinal position changes','Dead bug, paused squat','Breathe low, brace 360°','Abdominals, obliques, erectors','Losing the breath'],
+U:['Upper back and lat tension','Muscular','Upper back softens or bar drifts','Chest-supported row','Bend the bar, lats tight','Lats, upper back','Shrugging'],
+C:['Pectoral strength','Muscular','Slow off the chest','Long-pause bench at RPE 7','Press yourself into the bench','Pectorals, front delts','Bouncing'],
+R:['Triceps strength','Muscular','Stalls near lockout','Close-grip bench','Drive to straight elbows','Triceps','Flaring early'],
+S:['Shoulder stability and position','Stability','Shoulders roll forward or bar wobbles','Paused dumbbell press','Shoulders back and down','Delts, rotator cuff, scapular muscles','Losing scapular position'],
+K:['Grip strength','Muscular','Bar rolls from fingers','Timed hold','Crush the handle','Forearms','Letting the bar roll'],
+M:['Mobility limitation','Mobility','Position changes even with light load','Unloaded position check','Move slowly, own the range','Ankles, hips, upper spine','Forcing range'],
+X:['Technique, setup or bar position','Technical','Error appears even at light loads','Side and front video at 50–70%','Same setup every rep','Whole lift pattern','Rushing'],
+W:['Tension before the movement','Technical','Bar or body jerks at the start','Paused reps with light load','Pull slack out, then push','Whole lift pattern','Yanking the bar'],
+B:['Balance and control','Stability','Path or foot pressure wanders','Tempo reps, video','Stay over mid-foot','Feet, hips, trunk','Speeding up'],
+F:['Excessive load or fatigue','Fatigue / programming','Error appears only on late or heavy sets','Compare first and last sets; review week','Keep reps crisp','Recovery, not a muscle','Adding volume instead of reducing it']};
+/* codes|type(s strength,t technical,c control,m mobility)|lifts|equipment|names, * = advanced */
+export const E0=`QX|s|sd|barbell|Pause squat,Tempo squat,Front squat*,Pin squat*,High-bar squat,Anderson squat*,1¼ squat
+Q|s|sd|dumbbell|Goblet squat,Heel-elevated goblet squat,Dumbbell step-up
+Q|s|sd|machine|Belt squat,Leg press,Leg extension,Hack squat,Single-leg press,Spanish squat
+QG|s|sd|dumbbell|Bulgarian split squat,Reverse lunge,Split squat,Walking lunge,Front-foot-elevated split squat,Lateral lunge
+P|s|sd|barbell|Romanian deadlift,Good morning*,Stiff-leg deadlift,Block pull*,Tempo Romanian deadlift
+P|s|sd|machine|Seated hamstring curl,Lying hamstring curl,Nordic hamstring curl*,Back extension,Reverse hyper,45° back extension,Glute-ham raise*,Cable pull-through
+PG|s|sd|barbell|Hip thrust,Glute bridge,Barbell glute bridge
+PGB|c|sd|dumbbell|Single-leg Romanian deadlift,B-stance Romanian deadlift,Kettlebell deadlift
+G|c|sd|band|Lateral band walk,Monster walk,Banded glute bridge,Clamshell,Banded goblet squat
+GB|c|sd|bodyweight|Single-leg glute bridge,Copenhagen plank*,Step-down,Cossack squat
+T|c|sbd|bodyweight|Weighted plank,Side plank,Dead bug,Bird dog,Ab wheel rollout*,Hollow hold,McGill curl-up
+T|c|sd|cable|Pallof press,Cable chop,Cable lift
+T|c|sd|dumbbell|Suitcase carry,Front rack carry,Plank drag
+UK|s|sbd|dumbbell|Farmer carry,One-arm dumbbell row,Dumbbell shrug
+K|s|d|barbell|Double-overhand hold,Timed rack-pull hold,Plate pinch,Towel hang
+U|s|sbd|barbell|Barbell row,Pendlay row*,Seal row,Inverted row
+U|s|sbd|cable|Chest-supported row,Lat pulldown,Face pull,Seated cable row,Straight-arm pulldown,Neutral-grip pulldown,Assisted pull-up
+US|c|sb|band|Band pull-apart,Prone Y raise,Prone T raise,Scapular push-up,Band external rotation,Band no-money drill
+CX|s|b|barbell|Long-pause bench press,Spoto press*,Tempo bench press,Feet-up bench press,Wide-grip bench press
+C|s|b|dumbbell|Dumbbell bench press,Incline dumbbell press,Dumbbell floor press,Dumbbell fly,Push-up,Deficit push-up,Machine chest press
+R|s|b|barbell|Close-grip bench press,Pin press*,Board press*,Floor press,JM press*
+R|s|b|cable|Cable pushdown,Overhead triceps extension,Lying dumbbell triceps extension,Rope pushdown,Close-grip push-up
+S|c|b|dumbbell|Half-kneeling landmine press,Bottoms-up kettlebell press,Single-arm dumbbell press,Rear-delt fly
+XB|t|b|barbell|Larsen press,Touch-and-hold bench,Slow-eccentric bench,Paused feet-set bench
+WX|t|d|barbell|Light paused deadlift,Controlled setup singles,Wedge-position drill,Slack-pull drill,Paused deficit deadlift*,Halting deadlift
+XB|t|s|barbell|Box squat technique reps,Tempo technique squat,Empty-bar pause drill
+TW|t|sbd|bodyweight|360° breathing drill,Brace-and-hold drill
+M|m|sbd|bodyweight|Ankle rocks,Hip airplane,90/90 hip switches,Thoracic extension drill,Couch stretch,Adductor rock-back`;
+export const DF={s:'Torso folding forward=T,Q,X,F,P;Hips rising faster than shoulders=Q,T,X,F;Knees collapsing inward=G,X,F,B;Difficulty reaching competition depth=M,X,B,T;Difficulty rising out of the bottom=Q,G,T,F;Sticking point near parallel=Q,G,P,F;Difficulty completing lockout=G,P,T,F;Excessive forward knee movement=X,B,M,P;Excessive forward bar displacement=X,U,T,B;Loss of abdominal bracing=T,F,X;Loss of upper-back tightness=U,X,F;Heels rising=M,B,X;Uneven weight distribution=B,G,M,X;Lateral hip shift=G,M,B,F;Excessive instability during descent=B,T,F,X;Uncontrolled descent=B,X,Q,F;Difficulty maintaining bar position=U,X,M;Loss of balance=B,X,T;Excessive fatigue across working sets=F,T,Q',
+b:'Difficulty pressing off the chest=C,W,S,F;Midrange sticking point=C,R,X,F;Difficulty locking out=R,S,F;Uneven barbell pressing=S,B,X,F;Excessive elbow flare=X,U,R;Poor wrist positioning=X,K;Loss of upper-back tightness=U,W,F;Inconsistent bar path=X,B,S;Excessive bar instability=S,B,U;Inability to maintain leg drive=W,X,F;Loss of shoulder positioning=S,U,X;Difficulty controlling the eccentric=B,U,C,F;Inconsistent touch point=X,U,B;Difficulty maintaining competition pause=W,C,T;Excessive fatigue across working sets=F,C,R',
+d:'Difficulty breaking the bar off the floor=Q,P,X,W,T,F;Difficulty pulling through mid-shin=Q,P,U,F;Sticking point below the knees=P,Q,U;Sticking point at the knees=P,U,X;Difficulty completing lockout=P,G,U,F;Hips rising before the bar moves=W,X,Q,T;Loss of spinal positioning=T,P,X,F;Bar drifting away from body=U,X,B;Loss of lat engagement=U,W;Insufficient abdominal bracing=T,W;Grip failure=K,F;Uneven pulling=G,B,X;Poor starting position=X,M,W;Difficulty maintaining tension before the pull=W,T,U;Excessive backward lean at lockout=X,G,T;Poor eccentric control=B,X,P,F;Excessive fatigue across working sets=F,P,T'};
+export const E1=`Safety bar squat|UT|s|s|barbell|Torso folding forward;Loss of upper-back tightness
+Cyclist squat|Q|s|s|dumbbell|Hips rising faster than shoulders
+Paused box squat|PG|s|s|barbell|Difficulty rising out of the bottom;Uncontrolled descent
+Pin squat from sticking height|QP|s|s|barbell|Sticking point near parallel
+Walkout and hold|TU|c|s|barbell|Difficulty maintaining bar position;Loss of balance
+5-second eccentric squat|BX|t|s|barbell|Uncontrolled descent;Excessive instability during descent
+Tripod-foot squat drill|BX|t|s|bodyweight|Heels rising;Uneven weight distribution
+Offset split squat|GB|c|s|dumbbell|Lateral hip shift;Uneven weight distribution
+Banded squat|G|c|s|band|Knees collapsing inward
+Hip-hinge box squat|X|t|s|barbell|Excessive forward knee movement
+Dead-stop dumbbell press|CW|s|b|dumbbell|Difficulty pressing off the chest
+Mid-range pin press|CR|s|b|barbell|Midrange sticking point
+Assisted dip|RC|s|b|machine|Difficulty locking out
+Standing overhead press|RS|s|b|barbell|Difficulty locking out
+Alternating dumbbell press|SB|c|b|dumbbell|Uneven barbell pressing
+Elbow-tuck groove drill|X|t|b|barbell|Excessive elbow flare;Inconsistent bar path
+Stacked-wrist setup drill|X|t|b|barbell|Poor wrist positioning
+Wrist curl and extension|K|s|b|dumbbell|Poor wrist positioning
+Leg-drive setup holds|WX|t|b|barbell|Inability to maintain leg drive
+Touch-point target reps|XB|t|b|barbell|Inconsistent touch point
+Counted-pause bench|WC|t|b|barbell|Difficulty maintaining competition pause
+Kettlebell-hang bench press|SB|c|b|barbell|Excessive bar instability;Loss of shoulder positioning
+Trap bar deadlift|QP|s|d|barbell|Difficulty breaking the bar off the floor
+Snatch-grip deadlift*|UP|s|d|barbell|Loss of spinal positioning;Difficulty pulling through mid-shin
+Pause deadlift below knee|PU|t|d|barbell|Sticking point below the knees
+Rack pull at knee|PU|s|d|barbell|Sticking point at the knees
+Banded hip thrust|G|s|d|band|Difficulty completing lockout
+Banded lat-lock deadlift|U|t|d|band|Bar drifting away from body;Loss of lat engagement
+Staggered-stance RDL|GB|c|d|dumbbell|Uneven pulling
+Lockout posture holds|XG|t|d|barbell|Excessive backward lean at lockout
+3-second lowering deadlift|BX|t|d|barbell|Poor eccentric control
+Hook-grip holds|K|s|d|barbell|Grip failure
+Technique EMOM singles|FX|t|sbd|barbell|Excessive fatigue across working sets
+Sled push|FQ|s|sd|machine|Excessive fatigue across working sets`;
+export const PT={s:{Setup:'position|upper-back|bracing|distribution|Heels',Descent:'descent|depth|knee|hip shift|balance',Bottom:'bottom|depth|Hips rising|Torso',Middle:'parallel|forward|Torso',Lockout:'lockout'},b:{Setup:'Wrist|upper-back|shoulder|leg drive',Lowering:'eccentric|touch|flare|path|instability',Chest:'off the chest|pause|touch',Middle:'Midrange|Uneven|path|flare',Lockout:'locking|Uneven'},d:{Setup:'starting|tension|bracing|lat','Off floor':'floor|Hips rising|bracing','Shins and knees':'shin|knees|drifting|spinal|Uneven|lat',Lockout:'lockout|lean|Grip',Lowering:'eccentric'}};
+
+export const ART={s:'<path stroke="#485257" stroke-width="1.5" d="M6 96H94"/><path fill="#c99272" stroke="#8f5f46" stroke-width=".7" d="M65.2 66.9C61.4 71.9 56.4 79.0 51.4 87.8Q51.6 90.9 54.6 90.2C62.6 83.7 68.2 76.9 70.8 71.1Q70.5 65.6 65.2 66.9Z"/><path fill="#e9eeee" stroke="#59656a" stroke-width=".7" d="M49 88h7q10 2 11 7h-19z"/><path stroke="#13b5b1" stroke-width="1.5" d="M49 94h18"/><path fill="#c99272" stroke="#8f5f46" stroke-width=".7" d="M36.8 74.5C44.6 74.2 55.4 74.2 67.9 72.2Q71.9 69.1 68.1 65.8C55.7 64.6 44.9 63.9 37.2 61.5Q29.2 67.7 36.8 74.5Z"/><path fill="#111617" stroke="#13b5b1" stroke-width=".7" d="M36.8 75.0C41.6 74.3 48.3 74.1 56.1 73.4Q61.9 68.8 56.4 63.9C48.7 64.3 42.0 63.6 37.2 61.0Q28.6 67.7 36.8 75.0Z"/><path fill="#111617" stroke="#13b5b1" stroke-width=".7" d="M42.8 70.9C46.9 64.2 51.3 54.2 55.9 42.5Q54.0 34.1 46.1 37.5C41.2 49.1 35.8 58.7 31.2 65.1Q33.5 75.0 42.8 70.9Z"/><path stroke="#13b5b1" stroke-width="2" fill="none" d="M37.0 68.0L48.5 45.0"/><path fill="#c99272" stroke="#8f5f46" stroke-width=".7" d="M54.6 41.3C56.2 38.7 58.9 35.5 62.2 32.0Q62.4 27.3 57.8 28.0C55.3 32.3 52.4 35.3 49.4 36.7Q49.2 42.1 54.6 41.3Z"/><g transform="translate(60 28) rotate(12)"><path fill="#c99272" stroke="#8f5f46" stroke-width=".7" d="M-5 -2C-5 -8 5 -9 6 -2L8 1L6 2Q7 7 2 7Q-5 7 -5 -2Z"/><path fill="#2a1d17" d="M-5 1C-9 -8 2 -11 6 -4Q1 -5 -1 -2Q-1 1 -5 1Z"/><circle cx="3.5" cy="-1" r=".8" fill="#2a1d17"/><circle cx="-1" cy="1" r="1.3" fill="#8f5f46"/></g><path fill="#c99272" stroke="#8f5f46" stroke-width=".7" d="M47.9 39.4C45.6 42.6 42.3 47.0 39.3 52.6Q39.3 56.1 42.7 55.4C46.9 50.8 50.6 46.8 54.1 44.6Q54.1 38.3 47.9 39.4Z"/><path fill="#c99272" stroke="#8f5f46" stroke-width=".7" d="M43.4 54.6C44.6 50.4 45.9 44.4 46.4 37.3Q45.4 35.4 43.6 36.7C41.6 43.4 40.1 49.3 38.6 53.4Q40.3 56.9 43.4 54.6Z"/><circle cx="45" cy="37" r="3" fill="#c99272" stroke="#8f5f46" stroke-width=".7"/><circle cx="43" cy="37" r="17" fill="#2b3134" fill-opacity=".5" stroke="#aeb9bd" stroke-width="1.5"/><circle cx="43" cy="37" r="12.24" fill="none" stroke="#13b5b1" stroke-width="1"/><circle cx="43" cy="37" r="4.5" fill="none" stroke="#aeb9bd" stroke-width="1.2"/>',b:'<path stroke="#485257" stroke-width="1.5" d="M6 96H94"/><path fill="#3a4246" d="M8 65h58v7H8z"/><path stroke="#59656a" stroke-width="3.5" d="M16 72v23M56 72v23"/><path fill="#c99272" stroke="#8f5f46" stroke-width=".7" d="M75.5 59.9C75.2 67.1 75.2 77.3 76.0 88.9Q77.9 91.4 80.0 89.1C82.9 77.6 83.6 67.4 82.5 60.1Q79.1 55.8 75.5 59.9Z"/><path fill="#e9eeee" stroke="#59656a" stroke-width=".7" d="M74 88h7q10 2 11 7h-19z"/><path stroke="#13b5b1" stroke-width="1.5" d="M74 94h18"/><path fill="#c99272" stroke="#8f5f46" stroke-width=".7" d="M59.0 66.5C64.0 66.0 71.0 65.6 79.0 63.2Q82.9 60.0 79.0 56.8C71.0 56.0 64.0 55.6 59.0 53.5Q51.2 60.0 59.0 66.5Z"/><path fill="#111617" stroke="#13b5b1" stroke-width=".7" d="M59.0 67.0C62.1 66.2 66.4 65.7 71.4 64.8Q77.1 60.0 71.4 55.2C66.4 55.9 62.1 55.5 59.0 53.0Q50.6 60.0 59.0 67.0Z"/><path fill="#111617" stroke="#13b5b1" stroke-width=".7" d="M60.2 52.5C53.5 51.6 44.0 51.8 33.2 52.5Q26.4 57.8 32.8 63.5C43.6 63.1 53.1 64.0 59.8 65.5Q67.8 59.3 60.2 52.5Z"/><path stroke="#13b5b1" stroke-width="2" fill="none" d="M60.0 59.0L37.9 58.2"/><path fill="#c99272" stroke="#8f5f46" stroke-width=".7" d="M31.4 54.5C28.5 55.5 24.3 56.4 19.5 57.0Q16.4 60.6 20.5 63.0C25.1 61.2 29.4 60.7 32.6 61.5Q36.1 57.3 31.4 54.5Z"/><g transform="translate(20 58) rotate(-90)"><path fill="#c99272" stroke="#8f5f46" stroke-width=".7" d="M-5 -2C-5 -8 5 -9 6 -2L8 1L6 2Q7 7 2 7Q-5 7 -5 -2Z"/><path fill="#2a1d17" d="M-5 1C-9 -8 2 -11 6 -4Q1 -5 -1 -2Q-1 1 -5 1Z"/><circle cx="3.5" cy="-1" r=".8" fill="#2a1d17"/><circle cx="-1" cy="1" r="1.3" fill="#8f5f46"/></g><path fill="#c99272" stroke="#8f5f46" stroke-width=".7" d="M38.3 59.2C40.1 56.1 42.7 51.7 44.9 46.2Q44.5 42.8 41.1 43.8C37.7 48.4 34.7 52.5 31.7 54.8Q32.3 61.0 38.3 59.2Z"/><path fill="#c99272" stroke="#8f5f46" stroke-width=".7" d="M45.4 44.2C44.0 39.9 41.8 34.0 38.3 27.5Q36.4 26.4 35.7 28.5C37.7 35.4 39.6 41.4 40.6 45.8Q44.0 47.8 45.4 44.2Z"/><circle cx="37" cy="28" r="3" fill="#c99272" stroke="#8f5f46" stroke-width=".7"/><circle cx="37" cy="27" r="17" fill="#2b3134" fill-opacity=".5" stroke="#aeb9bd" stroke-width="1.5"/><circle cx="37" cy="27" r="12.24" fill="none" stroke="#13b5b1" stroke-width="1"/><circle cx="37" cy="27" r="4.5" fill="none" stroke="#aeb9bd" stroke-width="1.2"/>',d:'<path stroke="#485257" stroke-width="1.5" d="M6 96H94"/><path fill="#c99272" stroke="#8f5f46" stroke-width=".7" d="M58.0 68.1C55.0 72.8 51.1 79.7 47.3 87.9Q47.7 91.0 50.7 90.1C57.6 83.8 62.1 77.4 64.0 71.9Q63.2 66.4 58.0 68.1Z"/><path fill="#e9eeee" stroke="#59656a" stroke-width=".7" d="M45 88h7q10 2 11 7h-19z"/><path stroke="#13b5b1" stroke-width="1.5" d="M45 94h18"/><path fill="#c99272" stroke="#8f5f46" stroke-width=".7" d="M28.8 65.1C36.4 67.4 47.1 70.9 59.9 73.1Q64.7 71.3 62.1 66.9C50.4 61.8 40.0 57.6 33.2 52.9Q23.7 56.3 28.8 65.1Z"/><path fill="#111617" stroke="#13b5b1" stroke-width=".7" d="M28.6 65.6C33.5 66.5 40.2 68.5 48.0 70.3Q55.0 67.8 51.2 61.4C43.6 59.2 37.2 56.5 33.4 52.4Q23.1 56.1 28.6 65.6Z"/><path fill="#111617" stroke="#13b5b1" stroke-width=".7" d="M34.3 64.6C40.9 61.4 49.4 55.7 58.8 48.7Q61.7 40.6 53.2 39.3C43.6 45.9 34.6 50.8 27.7 53.4Q24.3 63.0 34.3 64.6Z"/><path stroke="#13b5b1" stroke-width="2" fill="none" d="M31.0 59.0L51.5 46.7"/><path fill="#c99272" stroke="#8f5f46" stroke-width=".7" d="M57.1 46.3C59.9 44.8 64.1 43.3 68.9 41.8Q71.4 37.9 67.1 36.2C62.6 38.7 58.3 39.9 54.9 39.7Q52.0 44.3 57.1 46.3Z"/><g transform="translate(68 37) rotate(18)"><path fill="#c99272" stroke="#8f5f46" stroke-width=".7" d="M-5 -2C-5 -8 5 -9 6 -2L8 1L6 2Q7 7 2 7Q-5 7 -5 -2Z"/><path fill="#2a1d17" d="M-5 1C-9 -8 2 -11 6 -4Q1 -5 -1 -2Q-1 1 -5 1Z"/><circle cx="3.5" cy="-1" r=".8" fill="#2a1d17"/><circle cx="-1" cy="1" r="1.3" fill="#8f5f46"/></g><path fill="#c99272" stroke="#8f5f46" stroke-width=".7" d="M52.0 45.0C52.2 49.2 52.5 55.2 53.8 62.0Q56.0 64.7 58.2 62.0C58.5 55.2 58.8 49.2 60.0 45.0Q56.0 40.2 52.0 45.0Z"/><path fill="#c99272" stroke="#8f5f46" stroke-width=".7" d="M53.5 62.0C53.3 66.0 53.5 71.6 54.6 78.0Q56.0 79.7 57.4 78.0C57.8 71.6 58.0 66.0 58.5 62.0Q56.0 59.0 53.5 62.0Z"/><circle cx="56" cy="78" r="3" fill="#c99272" stroke="#8f5f46" stroke-width=".7"/><circle cx="56" cy="79" r="17" fill="#2b3134" fill-opacity=".5" stroke="#aeb9bd" stroke-width="1.5"/><circle cx="56" cy="79" r="12.24" fill="none" stroke="#13b5b1" stroke-width="1"/><circle cx="56" cy="79" r="4.5" fill="none" stroke="#aeb9bd" stroke-width="1.2"/>'};
+
+export const NOTES=[["Squat mechanics", "Keep the bar over mid-foot. Torso angle depends on anatomy and bar position."], ["Bench mechanics", "Stable scapulae and feet support a repeatable touch point and bar path."], ["Deadlift mechanics", "Set tension, keep the bar close, and extend knees and hips together."], ["Bracing and force", "A full breath and trunk tension help transfer force to the bar."], ["Muscles and exercise choice", "Match the exercise to the suspected cause and keep the list short."], ["Overload and fatigue", "Progress one variable at a time. Reduce work when technique or recovery drops."], ["RPE", "RPE 7 is about 3 reps in reserve; RPE 8 about 2. Novices often misjudge."], ["Adolescent training", "Qualified supervision and technique come first. Progress gradually."]]

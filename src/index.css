@@ -1,0 +1,5 @@
+@import "tailwindcss";
+:root{color-scheme:dark}
+body{background:#000;color:#fff;font-family:system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input{min-height:44px;border:1px solid #485257;border-radius:8px;background:#24292c;padding:8px 12px}
+button.on{background:var(--sv,#13b5b1);color:#000;font-weight:600}
