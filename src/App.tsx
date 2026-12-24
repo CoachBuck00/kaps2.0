@@ -23,7 +23,7 @@ function Login() {
   }
   return <form onSubmit={submit} className="mx-auto flex max-w-sm flex-col gap-3 p-6">
     <img src="/logo.png" alt="Organ Mountain Knights" className="mx-auto w-32" />
-    <h1 className="text-center text-3xl font-bold">KAPS coach sign in</h1>
+    <h1 className="text-center text-3xl font-bold">KAPS admin sign in</h1>
     <input name="email" type="email" placeholder="Email" autoComplete="email" required />
     <input name="password" type="password" placeholder="Password" autoComplete="current-password" required />
     <button className="on">Sign in</button><p role="alert">{error}</p>
@@ -40,10 +40,16 @@ export default function App() {
   }, [])
   if (!supabase) return <p className="p-6">Setup needed: add VITE_SUPABASE_URL and VITE_SUPABASE_KEY, then deploy again.</p>
   if (user === undefined) return <p className="p-6">Loading</p>
-  return user ? <Reference user={user} /> : <Login />
+  return <Open user={user} />
 }
 
-function Reference({ user }: { user: string }) {
+function Open({ user }: { user: string | null }) {
+  const [signIn, setSignIn] = useState(false)
+  if (signIn && !user) return <><Login /><p className="text-center"><button onClick={() => setSignIn(false)}>Back</button></p></>
+  return <Reference key={user ?? 'public'} user={user} onSignIn={() => setSignIn(true)} />
+}
+
+function Reference({ user, onSignIn }: { user: string | null; onSignIn: () => void }) {
   const [lift, setLift] = useState<Lift | ''>('')
   const [notes, setNotes] = useState(false)
   const [zone, setZone] = useState('All')
@@ -61,7 +67,7 @@ function Reference({ user }: { user: string }) {
     const [w, v, p] = await Promise.all([
       supabase!.from('wording').select('*'),
       supabase!.from('videos').select('*'),
-      supabase!.from('profiles').select('role').eq('id', user).maybeSingle(),
+      user ? supabase!.from('profiles').select('role').eq('id', user).maybeSingle() : Promise.resolve({ data: null }),
     ])
     if (w.data) { const m = Object.fromEntries(w.data.map(r => [r.original, r.replacement])); setWords(m); localStorage.setItem('wording', JSON.stringify(m)) }
     if (v.data) { const m = Object.fromEntries(v.data.map(r => [r.name, r.url])); setVideos(m); localStorage.setItem('videos', JSON.stringify(m)) }
@@ -140,7 +146,7 @@ function Reference({ user }: { user: string }) {
         {level === 4 && <p className="mt-2 rounded-lg border p-3">{T('Severe: lighten the main lift and fix technique before adding load.')}</p>}
         {picked.length > 0 && <><p className="mt-3">{T('Choose 2–4 in total. Start with the top card.')}</p>{results()}</>}
       </>}
-    <footer className="mt-6"><button onClick={() => supabase!.auth.signOut()}>Sign out</button></footer>
+    <footer className="mt-6">{user ? <button onClick={() => supabase!.auth.signOut()}>Sign out</button> : <button onClick={onSignIn}>Admin sign in</button>}</footer>
     {end > 0 && <div className="fixed inset-x-0 bottom-0 flex items-center justify-center gap-3 border-t-4 border-teal-500 bg-black p-3">
       <b className="text-4xl">{left ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : 'Go'}</b>
       <button onClick={() => setEnd(e => Math.max(e, Date.now()) + 30000)}>+30 s</button><button onClick={() => setEnd(0)}>Close</button></div>}
